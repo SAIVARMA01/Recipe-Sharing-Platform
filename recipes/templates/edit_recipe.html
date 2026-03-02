@@ -1,0 +1,21 @@
+<h2>Edit Recipe</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    {% if recipe.image %}
+        <img src="{{ recipe.image.url }}" style="max-height:200px;"><br><br>
+    {% endif %}
+
+    Title: <input type="text" name="title" value="{{ recipe.title }}"><br><br>
+    Category: <input type="text" name="category" value="{{ recipe.category }}"><br><br>
+    Ingredients:<br>
+    <textarea name="ingredients">{{ recipe.ingredients }}</textarea><br><br>
+    Steps:<br>
+    <textarea name="steps">{{ recipe.steps }}</textarea><br><br>
+
+    Change Image:
+    <input type="file" name="image"><br><br>
+
+    <button type="submit">Update</button>
+</form>
